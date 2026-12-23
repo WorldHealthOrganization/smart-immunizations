@@ -281,6 +281,7 @@ define "Test Validation":
     when Patient.id = 'Pneumococcal14.4' then "First pneumococcal dose from the primary series was administered"
       and not "Pneumococcal dose 2"
     when Patient.id = 'Pneumococcal15.4' then "Pneumococcal booster dose"
+    when Patient.id = 'Pneumococcal15a.4' then "Pneumococcal booster dose" and "Pneumococcal booster dose Due Date" after Today
     when Patient.id = 'Pneumococcal16.4' then "Second pneumococcal dose from the primary series was administered. The primary series has been completed."
       and not "Pneumococcal booster dose"
     when Patient.id = 'Pneumococcal17.4' then "Pneumococcal second booster dose"

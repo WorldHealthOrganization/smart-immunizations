@@ -21,5 +21,7 @@ Table: 4-dose schedule (The RTS,S/AS01 malaria vaccine should be used for the pr
 * insert AddWithExpandCanonical( IMMZDAK, [[#"The latest malaria dose was administered more than 4 weeks ago-106"]], [[The latest malaria dose was administered more than 4 weeks ago]] )
 * insert AddWithExpandCanonical( IMMZDAK, [[#"Two malaria primary series doses were administered-116"]], [[Two malaria primary series doses were administered]] )
 * insert AddWithExpandCanonical( IMMZDAK, [[#"Three malaria primary series doses were administered-116"]], [[Three malaria primary series doses were administered]] )
+* insert AddWithExpandCanonical( IMMZDAK, [[#"The latest malaria dose was administered less than 6 months ago-100"]], [[The latest malaria dose was administered less than 6 months ago]] )
+* insert AddWithExpandCanonical( IMMZDAK, [[#"The latest malaria dose was administered more than 6 months ago-107"]], [[The latest malaria dose was administered more than 6 months ago]] )
 * insert AddWithExpandCanonical( IMMZDAK, [[#"Four malaria primary series doses were administered-116"]], [[Four malaria primary series doses were administered]] )
 * insert AddWithExpandCanonical( IMMZDAK, [[#"Malaria immunization schedule is complete-144"]], [[Malaria immunization schedule is complete]] )

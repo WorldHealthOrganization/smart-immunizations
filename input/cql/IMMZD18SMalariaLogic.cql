@@ -206,11 +206,11 @@ define "Malaria dose 4":
 
 /*
 @output: Malaria dose 4 Create
-@create: There should be a minimum interval of 4 weeks between doses. The fourth dose should be provided approximately 12–18 months after the third dose to prolong the duration of protection.
+@create: There should be a minimum interval of 4 weeks between doses. The fourth dose should be provided 6–18 months after the third dose to prolong the duration of protection.
 */
 define "Malaria dose 4 Create":
   if "Malaria dose 4"
-  then 'There should be a minimum interval of 4 weeks between doses. The fourth dose should be provided approximately 12–18 months after the third dose to prolong the duration of protection.' + '
+  then 'There should be a minimum interval of 4 weeks between doses. The fourth dose should be provided 6–18 months after the third dose to prolong the duration of protection.' + '
 Due Date: ' + ToString("Malaria dose 4 Due Date") + '
 Overdue: ' + ToString("Malaria dose 4 Overdue")
   else ''
@@ -218,10 +218,10 @@ Overdue: ' + ToString("Malaria dose 4 Overdue")
 
 /*
 @dynamicValue: Malaria dose 4 Due Date
-@pseudocode: Latest "Date and time of vaccination" (where "Vaccine type" = "Malaria vaccines") + 4 weeks
+@pseudocode: Latest "Date and time of vaccination" (where "Vaccine type" = "Malaria vaccines") + 6 months
 */
 define "Malaria dose 4 Due Date":
-  if "Malaria dose 4" then Encounter."Date of Latest Malaria Dose" + 4 weeks
+  if "Malaria dose 4" then Encounter."Date of Latest Malaria Dose" + 6 months
   else null
 
 
@@ -263,7 +263,8 @@ define "Test Validation":
     when Patient.id = 'Malaria12.2' then "Malaria dose 3"
     when Patient.id = 'Malaria13.2' then "Malaria dose 3"
     when Patient.id = 'Malaria14.2' then "Malaria dose 4"
-    when Patient.id = 'Malaria15.2' then "Malaria dose 4"
+    when Patient.id = 'Malaria14a.2' then "Malaria dose 4" and "Malaria dose 4 Due Date" after Today
+    when Patient.id = 'Malaria15.2' then "Malaria dose 4" and "Malaria dose 4 Due Date" on or before Today
     when Patient.id = 'Malaria16.1' then "Fourth malaria dose from the primary series was administered. The primary series has been completed"
     else 'No test case set'
   end

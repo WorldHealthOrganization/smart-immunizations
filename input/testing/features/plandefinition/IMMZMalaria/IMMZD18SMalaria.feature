@@ -13,7 +13,7 @@ Feature: IMMZ.D18.S.Malaria schedule Decision Table 4-dose schedule
 
     And resultContent[9] = "There should be a minimum interval of 4 weeks between doses."
 
-    And resultContent[10] = "There should be a minimum interval of 4 weeks between doses. The fourth dose should be provided approximately 12–18 months after the third dose to prolong the duration of protection."
+    And resultContent[10] = "There should be a minimum interval of 4 weeks between doses. The fourth dose should be provided 6–18 months after the third dose to prolong the duration of protection."
 
 
   @patient=Malaria08.1
@@ -125,7 +125,7 @@ Feature: IMMZ.D18.S.Malaria schedule Decision Table 4-dose schedule
     
 
   @patient=Malaria14.2
-  Scenario: Three malaria primary series doses were administered and The latest malaria dose was administered less than 4 weeks ago: Client is not due for malaria vaccination
+  Scenario: Three malaria primary series doses were administered and The latest malaria dose was administered less than 6 months ago: Client is not due for malaria vaccination
     Given call read('../../IMMZ.feature@create') { "file": "./data/tests-Malaria14.2-bundle.json" }
 
     And url urlBase
@@ -142,8 +142,26 @@ Feature: IMMZ.D18.S.Malaria schedule Decision Table 4-dose schedule
     And call read('../../IMMZ.feature@delete') { "file": "./data/del-Malaria14.2-bundle.json" }
     
 
+  @patient=Malaria14a.2
+  Scenario: Three malaria primary series doses were administered and The latest malaria dose was administered more than 4 weeks but less than 6 months ago: Client is not due for malaria vaccination
+    Given call read('../../IMMZ.feature@create') { "file": "./data/tests-Malaria14a.2-bundle.json" }
+
+    And url urlBase
+    And path 'PlanDefinition/IMMZD18SMalaria/$apply'
+    And applyParams.parameter[0].valueString = 'Patient/Malaria14a.2'
+    And request applyParams
+    When method post
+    Then status 200
+    And resultSchedule.contained[0].subject.reference = 'Patient/Malaria14a.2'
+    And resultSchedule.contained[1].payload.contentString.startsWith(resultContent[10]) 
+    And match response contains deep resultSchedule
+    And match response.contained == '#[2]'
+
+    And call read('../../IMMZ.feature@delete') { "file": "./data/del-Malaria14a.2-bundle.json" }
+    
+
   @patient=Malaria15.2
-  Scenario: Three malaria primary series doses were administered and The latest malaria dose was administered more than 4 weeks ago: Client is due for malaria vaccination
+  Scenario: Three malaria primary series doses were administered and The latest malaria dose was administered more than 6 months ago: Client is due for malaria vaccination
     Given call read('../../IMMZ.feature@create') { "file": "./data/tests-Malaria15.2-bundle.json" }
 
     And url urlBase

@@ -15,7 +15,7 @@ Determine if the client is due for Malaria vaccine according to the national imm
 falciparum malaria in children living in regions with moderate to high malaria transmission, as 
 defined by WHO)
 """]], [["""The vaccine should be administered in a 3-dose primary schedule, with a fourth dose 
-provided approximately 12–18 months after the third dose to prolong the duration of protection. 
+provided 6–18 months after the third dose to prolong the duration of protection. 
 There should be a minimum interval of 4 weeks between doses.
 """]], Client is due for malaria vaccination, 
   [[system: 'http://smart.who.int/immunizations/CodeSystem/IMMZ.Z', code: 'DE27']], Malaria vaccines )

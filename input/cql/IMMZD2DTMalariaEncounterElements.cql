@@ -98,6 +98,25 @@ define "The latest malaria dose was administered more than 4 weeks ago":
   not "The latest malaria dose was administered less than 4 weeks ago"
 
 /*
+@input: The latest malaria dose was administered less than 6 months ago
+@pseudocode: Today's date − "Date and time of vaccination" (where "Vaccine type" = "Malaria vaccines") < 6 months
+@code: The latest malaria dose was administered less than 6 months ago-100
+@decision: IMMZ.D2.DT.Malaria: 4-dose schedule (The RTS,S/AS01 malaria vaccine should be used for the prevention of Plasmodium falciparum malaria in children living in regions with moderate to high malaria transmission, as defined by WHO)
+*/
+define "The latest malaria dose was administered less than 6 months ago":
+  "Date of Latest Malaria Dose" is not null
+    and duration in months between "Date of Latest Malaria Dose" and Today < 6
+
+/*
+@input: The latest malaria dose was administered more than 6 months ago
+@pseudocode: Today's date − latest "Date and time of vaccination" (where "Vaccine type" = "Malaria vaccines") ≥ 6 months
+@code: The latest malaria dose was administered more than 6 months ago-107
+@decision: IMMZ.D2.DT.Malaria: 4-dose schedule (The RTS,S/AS01 malaria vaccine should be used for the prevention of Plasmodium falciparum malaria in children living in regions with moderate to high malaria transmission, as defined by WHO)
+*/
+define "The latest malaria dose was administered more than 6 months ago":
+  not "The latest malaria dose was administered less than 6 months ago"
+
+/*
 @input: Two malaria primary series doses were administered
 @pseudocode: Count of vaccines administered (where "Vaccine type" = "Malaria vaccines" and "Type of dose" = "Primary series") = 2
 @code: Two malaria primary series doses were administered-116

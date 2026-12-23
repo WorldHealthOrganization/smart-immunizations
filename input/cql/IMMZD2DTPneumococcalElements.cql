@@ -199,6 +199,24 @@ define "One pneumococcal booster dose was administered":
   "Number of Pneumococcal Booster Series Doses Administered" = 1
 
 /*
+@input: The client's age is less than 9 months
+@pseudocode: Today's date − "Date of birth" < 9 months
+@code: The client's age is less than 9 months-41
+@decision: IMMZ.D2.DT.Pneumococcal.2 doses with booster dose: 2 primary doses with a booster dose (2p+1)
+*/
+define "The client's age is less than 9 months":
+  Elements."Current Patient Age In Months" < 9
+
+/*
+@input: The client's age is more than or equal to 9 months
+@pseudocode: Today's date − "Date of birth" ≥ 9 months
+@code: The client's age is more than or equal to 9 months-41
+@decision: IMMZ.D2.DT.Pneumococcal.2 doses with booster dose: 2 primary doses with a booster dose (2p+1)
+*/
+define "The client's age is more than or equal to 9 months":
+  Elements."Current Patient Age In Months" >= 9
+
+/*
 @input: The client's age is less than 12 months
 @pseudocode: Today's date − "Date of birth" < 12 months
 @code: The client's age is less than 12 months-42

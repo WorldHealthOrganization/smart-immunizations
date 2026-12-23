@@ -59,7 +59,7 @@ define "Client is not due for malaria vaccination Case 3":
 */
 define "Client is not due for malaria vaccination Case 4":
   Encounter."Three malaria primary series doses were administered"
-    and Encounter."The latest malaria dose was administered less than 4 weeks ago"
+    and Encounter."The latest malaria dose was administered less than 6 months ago"
 
 /*
 @output: Client is not due for malaria vaccination
@@ -79,7 +79,7 @@ Check for any other vaccines due and inform the caregiver of when to come back f
 Check for any other vaccines due and inform the caregiver of when to come back for the second dose.
 @guidance = Should not vaccinate client with third malaria dose as the latest malaria dose was administered less than 4 weeks ago. 
 Check for any other vaccines due and inform the caregiver of when to come back for the third dose.
-@guidance = Should not vaccinate client with fourth malaria dose as the latest malaria dose was administered less than 4 weeks ago. 
+@guidance = Should not vaccinate client with fourth malaria dose as the latest malaria dose was administered less than 6 months ago. 
 Check for any other vaccines due and inform the caregiver of when to come back for the fourth dose.
 */
 define "Client is not due for malaria vaccination Guidance":
@@ -90,7 +90,7 @@ Check for any other vaccines due and inform the caregiver of when to come back f
 Check for any other vaccines due and inform the caregiver of when to come back for the second dose.'
     when "Client is not due for malaria vaccination Case 3" then 'Should not vaccinate client with third malaria dose as the latest malaria dose was administered less than 4 weeks ago. 
 Check for any other vaccines due and inform the caregiver of when to come back for the third dose.'
-    when "Client is not due for malaria vaccination Case 4" then 'Should not vaccinate client with fourth malaria dose as the latest malaria dose was administered less than 4 weeks ago. 
+    when "Client is not due for malaria vaccination Case 4" then 'Should not vaccinate client with fourth malaria dose as the latest malaria dose was administered less than 6 months ago. 
 Check for any other vaccines due and inform the caregiver of when to come back for the fourth dose.'
     else ''
   end
@@ -125,7 +125,7 @@ define "Client is due for malaria vaccination Case 3":
 */
 define "Client is due for malaria vaccination Case 4":
   Encounter."Three malaria primary series doses were administered"
-    and Encounter."The latest malaria dose was administered more than 4 weeks ago"
+    and Encounter."The latest malaria dose was administered more than 6 months ago"
 
 /*
 @output: Client is due for malaria vaccination
@@ -145,7 +145,7 @@ Check for contraindications.
 Check for contraindications.
 @guidance = Should vaccinate client with third malaria dose as the latest malaria dose was administered more than 4 weeks ago. 
 Check for contraindications.
-@guidance = Should vaccinate client with fourth malaria dose as the latest malaria dose was administered more than 4 weeks ago. 
+@guidance = Should vaccinate client with fourth malaria dose as the latest malaria dose was administered more than 6 months ago. 
 Check for contraindications.
 */
 define "Client is due for malaria vaccination Guidance":
@@ -156,7 +156,7 @@ Check for contraindications.'
 Check for contraindications.'
     when "Client is due for malaria vaccination Case 3" then 'Should vaccinate client with third malaria dose as the latest malaria dose was administered more than 4 weeks ago. 
 Check for contraindications.'
-    when "Client is due for malaria vaccination Case 4" then 'Should vaccinate client with fourth malaria dose as the latest malaria dose was administered more than 4 weeks ago. 
+    when "Client is due for malaria vaccination Case 4" then 'Should vaccinate client with fourth malaria dose as the latest malaria dose was administered more than 6 months ago. 
 Check for contraindications.'
     else ''
   end
@@ -196,9 +196,11 @@ Check for contraindications.'
 Check for any other vaccines due and inform the caregiver of when to come back for the third dose.'
     when Patient.id = 'Malaria13.2' then "Client is due for malaria vaccination Case 3" and "Guidance" = 'Should vaccinate client with third malaria dose as the latest malaria dose was administered more than 4 weeks ago. 
 Check for contraindications.'
-    when Patient.id = 'Malaria14.2' then "Client is not due for malaria vaccination Case 4" and "Guidance" = 'Should not vaccinate client with fourth malaria dose as the latest malaria dose was administered less than 4 weeks ago. 
+    when Patient.id = 'Malaria14.2' then "Client is not due for malaria vaccination Case 4" and "Guidance" = 'Should not vaccinate client with fourth malaria dose as the latest malaria dose was administered less than 6 months ago. 
 Check for any other vaccines due and inform the caregiver of when to come back for the fourth dose.'
-    when Patient.id = 'Malaria15.2' then "Client is due for malaria vaccination Case 4" and "Guidance" = 'Should vaccinate client with fourth malaria dose as the latest malaria dose was administered more than 4 weeks ago. 
+    when Patient.id = 'Malaria14a.2' then "Client is not due for malaria vaccination Case 4" and "Guidance" = 'Should not vaccinate client with fourth malaria dose as the latest malaria dose was administered less than 6 months ago. 
+Check for any other vaccines due and inform the caregiver of when to come back for the fourth dose.'
+    when Patient.id = 'Malaria15.2' then "Client is due for malaria vaccination Case 4" and "Guidance" = 'Should vaccinate client with fourth malaria dose as the latest malaria dose was administered more than 6 months ago. 
 Check for contraindications.'
     when Patient.id = 'Malaria16.1' then "Malaria immunization schedule is complete" and "Guidance" = 'Malaria immunization schedule is complete. Four malaria primary series doses were administered. 
 Check for any other vaccines due.'

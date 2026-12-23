@@ -39,5 +39,5 @@ Provision of the malaria dose 4
 Trigger event: Third malaria dose from the primary series was administered
 Trigger pseudo: Count of vaccines administered (where "Vaccine type" = "Malaria vaccines" and "Type of dose" = "Primary series") = 3
 Trigger date: Latest "Date and time of vaccination" (where "Vaccine type" = "Malaria vaccines")
-Create condition: There should be a minimum interval of 4 weeks between doses. The fourth dose should be provided approximately 12–18 months after the third dose to prolong the duration of protection.
+Create condition: There should be a minimum interval of 4 weeks between doses. The fourth dose should be provided 6–18 months after the third dose to prolong the duration of protection.
 """]], [[Malaria dose 4]], [[Malaria dose 4 Create]])

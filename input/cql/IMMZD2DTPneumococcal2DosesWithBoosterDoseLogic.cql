@@ -257,6 +257,7 @@ Check for any other vaccines due.'
 define "Client is due for pneumococcal booster dose Case 1":
   Encounter."Two pneumococcal primary series doses were administered"
     and Encounter."No pneumococcal booster dose was administered"
+    and Encounter."The client's age is more than or equal to 9 months"
     and Encounter."The client's age is less than or equal to 5 years"
     and Encounter."The first pneumococcal dose was administered within 12 months post birth"
 
@@ -332,12 +333,22 @@ define "Client is not due for pneumococcal booster dose Case 2":
     and Encounter."Client had preterm birth"
 
 /*
+@output: Client is not due for pneumococcal booster dose Case 3
+@pseudocode: "Immunization recommendation status" = "Not due"
+*/
+define "Client is not due for pneumococcal booster dose Case 3":
+  Encounter."Two pneumococcal primary series doses were administered"
+    and Encounter."No pneumococcal booster dose was administered"
+    and Encounter."The client's age is less than 9 months"
+
+/*
 @output: Client is not due for pneumococcal booster dose
 @pseudocode: "Immunization recommendation status" = "Not due"
 */
 define "Client is not due for pneumococcal booster dose":
   "Client is not due for pneumococcal booster dose Case 1"
     or "Client is not due for pneumococcal booster dose Case 2"
+    or "Client is not due for pneumococcal booster dose Case 3"
 
 /*
 @output: Client is not due for pneumococcal booster dose Guidance
@@ -345,6 +356,8 @@ define "Client is not due for pneumococcal booster dose":
 Check for any other vaccines due and inform the caregiver of when to come back for the next dose.
 @guidance = Should not vaccinate client with second pneumococcal booster dose as client's age is less than 12 months and client had preterm birth. 
 Check for any other vaccines due and inform the caregiver of when to come back for the next dose.
+@guidance = Should not vaccinate client with first pneumococcal booster dose as client's age is less than 9 months. 
+Check for any other vaccines due and inform the caregiver of when to come back for the booster dose.
 */
 define "Client is not due for pneumococcal booster dose Guidance":
   case
@@ -352,6 +365,8 @@ define "Client is not due for pneumococcal booster dose Guidance":
 Check for any other vaccines due and inform the caregiver of when to come back for the next dose.'
     when "Client is not due for pneumococcal booster dose Case 2" then 'Should not vaccinate client with second pneumococcal booster dose as client\'s age is less than 12 months and client had preterm birth. 
 Check for any other vaccines due and inform the caregiver of when to come back for the next dose.'
+    when "Client is not due for pneumococcal booster dose Case 3" then 'Should not vaccinate client with first pneumococcal booster dose as client\'s age is less than 9 months. 
+Check for any other vaccines due and inform the caregiver of when to come back for the booster dose.'
     else ''
   end
 
@@ -390,6 +405,8 @@ Check for contraindications.'
 Check for any other vaccines due.'
     when Patient.id = 'Pneumococcal15.4' then "Client is due for pneumococcal booster dose Case 1" and "Guidance" = 'Should vaccinate client with first pneumococcal booster dose as first pneumococcal dose was administered within 12 months post birth. 
 Check for contraindications.'
+    when Patient.id = 'Pneumococcal15a.4' then "Client is not due for pneumococcal booster dose Case 3" and "Guidance" = 'Should not vaccinate client with first pneumococcal booster dose as client\'s age is less than 9 months. 
+Check for any other vaccines due and inform the caregiver of when to come back for the booster dose.'
     when Patient.id = 'Pneumococcal16.4' then "Pneumococcal immunization schedule is complete Case 2" and "Guidance" = 'Pneumococcal immunization schedule is complete. Two pneumococcal primary series doses were administered. 
 Check for any other vaccines due.'
     when Patient.id = 'Pneumococcal17.4' then "Client is not due for pneumococcal booster dose Case 1" and "Guidance" = 'Should not vaccinate client with second pneumococcal booster dose as client\'s age is less than 12 months and client is HIV positive. 

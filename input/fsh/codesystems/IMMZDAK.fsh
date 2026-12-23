@@ -2436,6 +2436,9 @@ AND
 * #"The client's age is less than 24 months-42" "The client's age is less than 24 months" "Today's date − \"Date of birth\" < 24 months"
   * ^property[+].code = #table
   * ^property[=].valueString = "IMMZ.D2.DT.Pneumococcal.3 doses Inputs"
+* #"The client's age is less than 9 months-41" "The client's age is less than 9 months" "Today's date − \"Date of birth\" < 9 months"
+  * ^property[+].code = #table
+  * ^property[=].valueString = "IMMZ.D2.DT.Pneumococcal.2 doses with booster dose Inputs"
 * #"The client's age is less than 6 weeks-40" "The client's age is less than 6 weeks" "Today's date − \"Date of birth\" < 6 weeks"
   * ^property[+].code = #table
   * ^property[=].valueString = "IMMZ.D2.DT.Pneumococcal.2 doses with booster dose Inputs"
@@ -2463,6 +2466,9 @@ AND
   * ^property[=].valueString = "IMMZ.D2.DT.Pneumococcal.2 doses with booster dose Inputs"
   * ^property[+].code = #table
   * ^property[=].valueString = "IMMZ.D2.DT.Pneumococcal.3 doses Inputs"
+* #"The client's age is more than or equal to 9 months-41" "The client's age is more than or equal to 9 months" "Today's date − \"Date of birth\" ≥ 9 months"
+  * ^property[+].code = #table
+  * ^property[=].valueString = "IMMZ.D2.DT.Pneumococcal.2 doses with booster dose Inputs"
 * #"The first pneumococcal dose was administered after 12 months post birth-131" "The first pneumococcal dose was administered after 12 months post birth" "\"Date and time of vaccination\" (where \"Vaccine type\" = \"Pneumococcal vaccines\" AND \"Dose number\" = 1) − \"Date of birth\" ≥ 12 months"
   * ^property[+].code = #table
   * ^property[=].valueString = "IMMZ.D2.DT.Pneumococcal.2 doses with booster dose Inputs"
@@ -2696,7 +2702,13 @@ AND
 * #"The latest malaria dose was administered less than 4 weeks ago-99" "The latest malaria dose was administered less than 4 weeks ago" "Today's date − \"Date and time of vaccination\" (where \"Vaccine type\" = \"Malaria vaccines\") < 4 weeks"
   * ^property[+].code = #table
   * ^property[=].valueString = "IMMZ.D2.DT.Malaria Inputs"
+* #"The latest malaria dose was administered less than 6 months ago-100" "The latest malaria dose was administered less than 6 months ago" "Today's date − \"Date and time of vaccination\" (where \"Vaccine type\" = \"Malaria vaccines\") < 6 months"
+  * ^property[+].code = #table
+  * ^property[=].valueString = "IMMZ.D2.DT.Malaria Inputs"
 * #"The latest malaria dose was administered more than 4 weeks ago-106" "The latest malaria dose was administered more than 4 weeks ago" "Today's date − latest \"Date and time of vaccination\" (where \"Vaccine type\" = \"Malaria vaccines\") ≥ 4 weeks"
+  * ^property[+].code = #table
+  * ^property[=].valueString = "IMMZ.D2.DT.Malaria Inputs"
+* #"The latest malaria dose was administered more than 6 months ago-107" "The latest malaria dose was administered more than 6 months ago" "Today's date − latest \"Date and time of vaccination\" (where \"Vaccine type\" = \"Malaria vaccines\") ≥ 6 months"
   * ^property[+].code = #table
   * ^property[=].valueString = "IMMZ.D2.DT.Malaria Inputs"
 * #"The latest meningococcal dose was administered less than 1 year ago-111" "The latest meningococcal dose was administered less than 1 year ago" "Today's date − latest \"Date and time of vaccination\" (where \"Vaccine type\" = \"Meningococcal vaccines\") < 1 year"

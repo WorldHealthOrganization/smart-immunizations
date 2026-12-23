@@ -116,7 +116,7 @@ Feature: IMMZ.D2.DT.Malaria Decision Table 4-dose schedule (The RTS,S/AS01 malar
   
 
   @patient=Malaria14.2
-  Scenario: Three malaria primary series doses were administered and The latest malaria dose was administered less than 4 weeks ago: Client is not due for malaria vaccination
+  Scenario: Three malaria primary series doses were administered and The latest malaria dose was administered less than 6 months ago: Client is not due for malaria vaccination
     Given call read('../../IMMZ.feature@create') { "file": "./data/tests-Malaria14.2-bundle.json" }
 
     And url urlBase
@@ -126,15 +126,33 @@ Feature: IMMZ.D2.DT.Malaria Decision Table 4-dose schedule (The RTS,S/AS01 malar
     When method post
     Then status 200
     And resultWithoutMedication.contained[0].subject.reference = 'Patient/Malaria14.2'
-    And resultWithoutMedication.contained[1].payload.contentString = "Should not vaccinate client with fourth malaria dose as the latest malaria dose was administered less than 4 weeks ago. \nCheck for any other vaccines due and inform the caregiver of when to come back for the fourth dose."
+    And resultWithoutMedication.contained[1].payload.contentString = "Should not vaccinate client with fourth malaria dose as the latest malaria dose was administered less than 6 months ago. \nCheck for any other vaccines due and inform the caregiver of when to come back for the fourth dose."
     And match response contains deep resultWithoutMedication
     And match response.contained == '#[2]'
 
     And call read('../../IMMZ.feature@delete') { "file": "./data/del-Malaria14.2-bundle.json" }
   
 
+  @patient=Malaria14a.2
+  Scenario: Three malaria primary series doses were administered and The latest malaria dose was administered more than 4 weeks but less than 6 months ago: Client is not due for malaria vaccination
+    Given call read('../../IMMZ.feature@create') { "file": "./data/tests-Malaria14a.2-bundle.json" }
+
+    And url urlBase
+    And path 'PlanDefinition/IMMZD2DTMalaria/$apply'
+    And applyParams.parameter[0].valueString = 'Patient/Malaria14a.2'
+    And request applyParams
+    When method post
+    Then status 200
+    And resultWithoutMedication.contained[0].subject.reference = 'Patient/Malaria14a.2'
+    And resultWithoutMedication.contained[1].payload.contentString = "Should not vaccinate client with fourth malaria dose as the latest malaria dose was administered less than 6 months ago. \nCheck for any other vaccines due and inform the caregiver of when to come back for the fourth dose."
+    And match response contains deep resultWithoutMedication
+    And match response.contained == '#[2]'
+
+    And call read('../../IMMZ.feature@delete') { "file": "./data/del-Malaria14a.2-bundle.json" }
+  
+
   @patient=Malaria15.2
-  Scenario: Three malaria primary series doses were administered and The latest malaria dose was administered more than 4 weeks ago: Client is due for malaria vaccination
+  Scenario: Three malaria primary series doses were administered and The latest malaria dose was administered more than 6 months ago: Client is due for malaria vaccination
     Given call read('../../IMMZ.feature@create') { "file": "./data/tests-Malaria15.2-bundle.json" }
 
     And url urlBase
@@ -144,7 +162,7 @@ Feature: IMMZ.D2.DT.Malaria Decision Table 4-dose schedule (The RTS,S/AS01 malar
     When method post
     Then status 200
     And resultWithMedication.contained[0].subject.reference = 'Patient/Malaria15.2'
-    And resultWithMedication.contained[1].payload.contentString = "Should vaccinate client with fourth malaria dose as the latest malaria dose was administered more than 4 weeks ago. \nCheck for contraindications."
+    And resultWithMedication.contained[1].payload.contentString = "Should vaccinate client with fourth malaria dose as the latest malaria dose was administered more than 6 months ago. \nCheck for contraindications."
     And match response contains deep resultWithMedication
     And match response.contained == '#[3]'
 

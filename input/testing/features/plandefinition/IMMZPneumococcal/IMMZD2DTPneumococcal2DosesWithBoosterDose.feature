@@ -151,6 +151,24 @@ Feature: IMMZ.D2.DT.Pneumococcal.2 doses with booster dose Decision Table 2 prim
     And call read('../../IMMZ.feature@delete') { "file": "./data/del-Pneumococcal15.4-bundle.json" }
   
 
+  @patient=Pneumococcal15a.4
+  Scenario: Two pneumococcal primary series doses were administered, No pneumococcal booster dose was administered, and The client's age is less than 9 months: Client is not due for pneumococcal booster dose
+    Given call read('../../IMMZ.feature@create') { "file": "./data/tests-Pneumococcal15a.4-bundle.json" }
+
+    And url urlBase
+    And path 'PlanDefinition/IMMZD2DTPneumococcal2DosesWithBoosterDose/$apply'
+    And applyParams.parameter[0].valueString = 'Patient/Pneumococcal15a.4'
+    And request applyParams
+    When method post
+    Then status 200
+    And resultWithoutMedication.contained[0].subject.reference = 'Patient/Pneumococcal15a.4'
+    And resultWithoutMedication.contained[1].payload.contentString = "Should not vaccinate client with first pneumococcal booster dose as client's age is less than 9 months. \nCheck for any other vaccines due and inform the caregiver of when to come back for the booster dose."
+    And match response contains deep resultWithoutMedication
+    And match response.contained == '#[2]'
+
+    And call read('../../IMMZ.feature@delete') { "file": "./data/del-Pneumococcal15a.4-bundle.json" }
+  
+
   @patient=Pneumococcal16.4
   Scenario: Two pneumococcal primary series doses were administered, No pneumococcal booster dose was administered, The client's age is less than or equal to 5 years, and The first pneumococcal dose was administered after 12 months post birth: Pneumococcal immunization schedule is complete
     Given call read('../../IMMZ.feature@create') { "file": "./data/tests-Pneumococcal16.4-bundle.json" }
